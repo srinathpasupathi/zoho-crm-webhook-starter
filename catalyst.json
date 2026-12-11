@@ -1,3 +1,8 @@
 {
-  "functions": { "folder_path": "functions", "targets": ["crm_webhook"] }
+  "functions": {
+    "folder_path": "functions",
+    "targets": [
+      "crm_webhook"
+    ]
+  }
 }

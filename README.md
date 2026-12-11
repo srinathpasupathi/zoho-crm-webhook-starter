@@ -39,11 +39,11 @@ You need Node.js 20 or later, a Catalyst project, and the Catalyst CLI (`npm ins
 
 1. Go to **Setup > Automation > Actions > Webhooks** and click **Configure Webhook**.
 2. Choose **POST**, paste your function URL, and pick the module, such as Leads.
-3. Under **Header**, add a custom parameter called `x-webhook-secret` with your secret as the value.
-4. Under **Body**, choose **Raw** and **JSON**. Type `#` to insert the record's ID in place of the example:
+3. Under **Header > Custom Parameters**, add `x-webhook-secret` with your secret as the value.
+4. Under **Body**, set the type to **Raw** and the format to **JSON**, then enter this. For another module, type `#` and pick its ID field.
 
    ```json
-   { "event": "lead_created", "record_id": "INSERT_LEAD_ID_HERE" }
+   { "event": "lead_created", "record_id": "${Leads.Lead Id}" }
    ```
 
 5. Go to **Setup > Automation > Workflow Rules**, create a rule, and add the webhook to it.
