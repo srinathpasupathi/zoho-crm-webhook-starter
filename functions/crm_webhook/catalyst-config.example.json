@@ -1,0 +1,9 @@
+{
+  "deployment": {
+    "name": "crm_webhook",
+    "stack": "node22",
+    "type": "advancedio",
+    "env_variables": { "WEBHOOK_SECRET": "replace-me" }
+  },
+  "execution": { "main": "index.js" }
+}

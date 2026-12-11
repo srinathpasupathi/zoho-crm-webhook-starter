@@ -1,0 +1,7 @@
+{
+  "name": "zoho-crm-webhook-starter",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.js", "send": "node test/send.js" }
+}

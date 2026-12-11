@@ -1,0 +1,7 @@
+node_modules/
+.catalystrc
+.build/
+*.log
+.env
+# Has your secret in it
+functions/crm_webhook/catalyst-config.json
