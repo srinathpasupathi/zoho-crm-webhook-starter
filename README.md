@@ -50,12 +50,15 @@ You need Node.js 20 or later, a Catalyst project, and the Catalyst CLI (`npm ins
 
 ## Things that can catch you out
 
-- **Zoho CRM waits 10 seconds.** If your code takes longer, CRM treats it as failed.
-- **CRM tries once more, after 15 minutes.** After that, the event is gone. See the [CRM webhook help page](https://help.zoho.com/portal/en/kb/crm/automate-business-processes/actions/articles/webhooks-workflow).
-- **The same event can arrive twice.** Make sure your code can handle that.
-- **Big bursts can be refused.** Catalyst returns a 429 error when too many functions run at once, and the limit is lower in Development. See the [Catalyst FAQ](https://docs.catalyst.zoho.com/en/faq/serverless/functions-concurrency/).
+I tested these on 11 December 2026 with a real Zoho CRM account. The timings are in [RESULTS.md](RESULTS.md).
 
-If you import thousands of records at a time, look at [Catalyst Signals](https://docs.catalyst.zoho.com/en/signals/) before using a webhook. It has Zoho CRM events built in and can retry up to 20 times.
+- **Reply within 8 seconds.** An 8-second reply worked and a 12-second one didn't. CRM doesn't retry slow replies, so the event is lost unless your code finishes anyway.
+- **If your function returns an error, CRM tries again about every 5 minutes.** I saw five attempts over 20 minutes, then it stopped. The CRM help page says something different.
+- **Make your code safe to run twice.** If it does half the work and then fails, CRM sends the same event again.
+- **Retries arrive together.** In the Development environment, Catalyst accepted 15 requests at once and refused the rest with a 429.
+- **Get the secret right before you switch the rule on.** Events that had already failed were still refused after I fixed it.
+
+If you'd rather not run a webhook, look at [Catalyst Signals](https://docs.catalyst.zoho.com/en/signals/). It has Zoho CRM events built in. In my test, it kept retrying for longer than CRM did. This repo doesn't include a Signals example.
 
 ## When you don't need this
 

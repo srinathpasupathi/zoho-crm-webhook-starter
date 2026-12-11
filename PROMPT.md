@@ -11,7 +11,7 @@ Set up this repo as a Zoho CRM webhook on Catalyst. Read README.md first.
 4. Copy functions/crm_webhook/catalyst-config.example.json to catalyst-config.json in the same folder.
    Put a new random secret in WEBHOOK_SECRET. Don't print it and don't commit it.
 5. Change only functions/crm_webhook/on-event.js to do what I describe below.
-   Keep it well under 10 seconds and safe to run twice for the same record.
+   Make it finish within 8 seconds, and safe to run twice for the same record.
 6. Run `npm test`. Then show me what will be deployed and ask before you deploy.
 7. Run `catalyst deploy --only functions:crm_webhook`, then `npm run send -- <function URL>`.
 8. Tell me exactly what to enter in Zoho CRM, and where to find the secret.
